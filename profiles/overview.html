@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Better letterboxd</title>
+    <link rel="stylesheet" href="overview.css">
+</head>
+
+<body hidden>
+    <nav class="navBar">
+        <div class="navActions">
+            <button class="navButton" id="visitButton">Visit others</button>
+            <button class="navButton" id="signOutButton">Sign Out</button>
+            <button class="navButton">Settings</button>
+        </div>
+    </nav>
+
+    <main class="scene">
+        <header id="profileSection" style="color:white">
+            <div class="profileLeft">
+                <div class="avatarCircle" id="userAvatar"></div>
+
+                <div class="profileInfo">
+                    <h1 id="displayName"></h1>
+                    <p>@<span id="username"></span> • <span id="profilePeriod"></span></p>
+
+                    <nav class="profileTabs">
+                        <button class="tabButton active">Overview</button>
+                        <button class="tabButton">Statistics</button>
+                        <button class="tabButton">Following</button>
+                        <button class="tabButton">Followers</button>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="profileRight">
+                <div class="profileStats">
+                    <div class="statItem">
+                        <span class="statLabel">Movies</span>
+                        <span class="statValue" id="movieCount"></span>
+                    </div>
+
+                    <div class="statItem">
+                        <span class="statLabel">Hours</span>
+                        <span class="statValue" id="hoursCount"></span>
+                    </div>
+
+                    <div class="statItem">
+                        <span class="statLabel">Average Rating</span>
+                        <span class="statValue" id="averageUserRating"></span>
+                    </div>
+                </div>
+                <button id="movieButton">Add a movie</button>
+            </div>
+        </header>
+
+        <section id="featuredMovies">
+            <div class="featuredGrid">
+                <span class="featuredLabel topLabel">Top 3 Movies</span>
+                <span class="featuredLabel worstLabel">Worst Movie</span>
+
+                <div class="posterDivider"></div>
+                <div id="favoritesGrid">
+                    <div class="posterSlot"></div>
+                    <div class="posterSlot"></div>
+                    <div class="posterSlot"></div>
+                </div>
+                <div class="posterSlot" id="worstMovie"></div>
+            </div>
+        </section>
+
+        <div id="tableWrapper">
+            <div class="tableHeader">
+                <h2 style="color:white" class="headerTitle">Watched Movies</h2>
+                <div class="tableOrganizer" style="color:white">
+                    <p>Organize by:</p>
+                    <select id="sortingChoice">
+                        <option value="timeLogged">When logged</option>
+                        <option value="title">Title</option>
+                        <option value="rating">IMDB Rating</option>
+                        <option value="personalRating">Personal Score</option>
+                        <option value="release_date">Release Date</option>
+                    </select>
+                    <select id="orderChoice">
+                        <option value="asc">ascending</option>
+                        <option value="desc">descending</option>
+                    </select>
+                </div>
+            </div>
+            <table id="movieTable">
+                <thead style="color:white">
+                    <th>Title</th>
+                    <th>Director</th>
+                    <th>Genres</th>
+                    <th>Release Date</th>
+                    <th>IMDB Score</th>
+                    <th>Personal Rating</th>
+                </thead>
+                <tbody id="movTableBody"></tbody>
+            </table>
+            <div class="tableFooter">
+                <div id="currentTablePage">
+                    <p>
+                        <span id="tableLowerNumber"></span>-<span id="tableHigherNumber"></span>
+                        of
+                        <span id="totalMoviesTable"></span> movies
+                    </p>
+                </div>
+                <div id="nextTableAction">
+                    <button id="previousTablePage" class="footerButton">Back</button>
+                    Page <span id="tablePageNumber"></span> of <span id="tableMaxPage"></span>
+                    <button id="nextTablePage" class="footerButton">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <dialog id="movieDialog">
+        <div id="searchSectionDialog">
+            <h2>What movie caught your attention?</h2>
+            <form id="movieSearchForm">
+                <input id="movieInput">
+                <input id="yearInput" hidden>
+                <button>Enter</button>
+            </form>
+            <p>Type a title, then press Enter.</p>
+        </div>
+
+        <div id="dialogSearchInfo" hidden>
+            <div class="dialogMoviePreview">
+                <div id="searchPoster"></div>
+
+                <div class="movieDetails">
+                    <h3 id="searchTitle"></h3>
+
+                    <div class="infoGrid">
+                        <div class="infoGridDiv">
+                            <span>Release Date</span>
+                            <span id="dialogRelease"></span>
+                        </div>
+                        <div class="infoGridDiv">
+                            <span>Genres</span>
+                            <span id="dialogGenres"></span>
+                        </div>
+                        <div class="infoGridDiv">
+                            <span>Director</span>
+                            <span id="dialogDirector"></span>
+                        </div>
+                        <div class="infoGridDiv">
+                            <span>IDMB score</span>
+                            <span id="dialogScore"></span>
+                        </div>
+                    </div>
+                    <span id="dialogErrorMessage" style="color: red;"></span>
+                    <div id="scoreSection" hidden>
+                        <span>Select the rating: </span><span id="selectedRating">5</span>
+                        <form id="movieScoreForm">
+                            <input id="scoreInput" type="range" min="0" max="10" step="0.1" value="5">
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confirmSection">
+                <h3>Is this your movie?</h3>
+                <div id="movieConfirmButtons">
+                    <button id="rejectMovie">No, search again</button>
+                    <button id="confirmMovie">Yes, log it</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="visitDialog">
+        <p>Who are you thinking about?</p>
+        <div id="profileLinks">
+
+        </div>
+    </dialog>
+
+    <dialog id="movieEntryEdit">
+        <p>You've selected "<span id="movieTitleEdit" style="font-weight: bold;"></span>" to edit</p>
+        <p>What do you want to do with this entry?</p>
+        <div class="movieActions">
+            <p id="editAction" class="entryOption">Edit rating</p>
+            <p id="addFavoriteAction" class="entryOption">Add to favorites</p>
+            <p id="removeFavoriteAction" class="entryOption">Remove from favorites</p>
+            <p id="addWorstAction" class="entryOption">Add as worst movie   </p>
+            <p id="removeWorstAction" class="entryOption">Remove from worst movie</p>
+            <p id="removeEntryAction" style="color:red" class="entryOption">Remove from profile</p>
+        </div>
+
+        <div id="editSection" hidden>
+            <p>Select the new score: <span id="selectedEditScore"></span></p>
+            <form id="editScoreForm">
+                <input id="editScoreInput" type="range" min="0" max="10" step="0.1" value="5">
+                <button>Submit</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script type="module" src="overview.js"></script>
+</body>
+
+</html>

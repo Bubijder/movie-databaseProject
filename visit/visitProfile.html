@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Better letterboxd</title>
+    <link rel="stylesheet" href="../profiles/overview.css">
+</head>
+
+<body>
+    <nav class="navBar">
+        <div class="navActions">
+            <button class="navButton" id="returnButton">Return</button>
+        </div>
+    </nav>
+
+    <main class="scene">
+        <header id="profileSection" style="color:white">
+            <div class="profileLeft">
+                <div class="avatarCircle" id="userAvatar"></div>
+
+                <div class="profileInfo">
+                    <h1 id="displayName"></h1>
+                    <p>@<span id="username"></span> • <span id="profilePeriod"></span></p>
+
+                    <nav class="profileTabs">
+                        <button class="tabButton active">Overview</button>
+                        <button class="tabButton">Statistics</button>
+                        <button class="tabButton">Following</button>
+                        <button class="tabButton">Followers</button>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="profileRight">
+                <div class="profileStats">
+                    <div class="statItem">
+                        <span class="statLabel">Movies</span>
+                        <span class="statValue" id="movieCount"></span>
+                    </div>
+
+                    <div class="statItem">
+                        <span class="statLabel">Hours</span>
+                        <span class="statValue" id="hoursCount"></span>
+                    </div>
+
+                    <div class="statItem">
+                        <span class="statLabel">Average Rating</span>
+                        <span class="statValue" id="averageUserRating"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="featuredMovies">
+            <div class="featuredGrid">
+                <span class="featuredLabel topLabel">Top 3 Movies</span>
+                <span class="featuredLabel worstLabel">Worst Movie</span>
+
+                <div class="posterDivider"></div>
+                <div id="favoritesGrid">
+                    <div class="posterSlot"></div>
+                    <div class="posterSlot"></div>
+                    <div class="posterSlot"></div>
+                </div>
+                <div class="posterSlot" id="worstMovie"></div>
+            </div>
+        </section>
+
+        <div id="tableWrapper">
+            <div class="tableHeader">
+                <h2 style="color:white" class="headerTitle">Watched Movies</h2>
+                <div class="tableOrganizer" style="color:white">
+                    <p>Organize by:</p>
+                    <select id="sortingChoice">
+                        <option value="timeLogged">When logged</option>
+                        <option value="title">Title</option>
+                        <option value="rating">IMDB Rating</option>
+                        <option value="personalRating">Personal Score</option>
+                        <option value="release_date">Release Date</option>
+                    </select>
+                    <select id="orderChoice">
+                        <option value="asc">ascending</option>
+                        <option value="desc">descending</option>
+                    </select>
+                </div>
+            </div>
+            <table id="movieTable">
+                <thead style="color:white">
+                    <th>Title</th>
+                    <th>Director</th>
+                    <th>Genres</th>
+                    <th>Release Date</th>
+                    <th>IMDB Score</th>
+                    <th>Personal Rating</th>
+                </thead>
+                <tbody id="movTableBody"></tbody>
+            </table>
+            <div class="tableFooter">
+                <div id="currentTablePage">
+                    <p>
+                        <span id="tableLowerNumber"></span>-<span id="tableHigherNumber"></span>
+                        of
+                        <span id="totalMoviesTable"></span> movies
+                    </p>
+                </div>
+                <div id="nextTableAction">
+                    <button id="previousTablePage" class="footerButton">Back</button>
+                    Page <span id="tablePageNumber"></span> of <span id="tableMaxPage"></span>
+                    <button id="nextTablePage" class="footerButton">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="visitProfile.js"></script>
+</body>
+
+</html>

@@ -146,8 +146,7 @@ function movieCheck(movieData, id) {
         }
         $('movieConfirmButtons').hidden = true;
         $('scoreSection').hidden = false;
-        $('scoreInput').onkeydown = async (e) => {
-            if (e.key === 'Enter') {
+        $('movieScoreForm').onsubmit = async (e) => {
                 e.preventDefault();
 
                 const batch = writeBatch(db);
@@ -166,7 +165,6 @@ function movieCheck(movieData, id) {
                 await initMovieTable(currentUserId);
                 await refreshUserStats();
                 $('movieDialog').close();
-            }
         };
     };
 

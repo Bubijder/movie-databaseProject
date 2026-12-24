@@ -56,6 +56,22 @@ select {
     cursor: pointer;
 }
 
+.scoreForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scoreForm input,
+.scoreForm button {
+    margin: 0;
+}
+
+.scoreForm button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
 /* table section */
 
 #tableWrapper {

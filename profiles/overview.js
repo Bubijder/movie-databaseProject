@@ -406,6 +406,7 @@ $('visitButton').addEventListener('click', async () => {
         return;
     profilesSnap.forEach((profile) => {
         if (profile.id !== currentUserId) {
+            if (!profile.data().accountInfo?.displayName) return;
             linksHtml += ` 
                 <a class="visitProfileCard" href="../visit/visitProfile.html?uid=${profile.id}">
                     <div>
